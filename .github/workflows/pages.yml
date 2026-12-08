@@ -22,7 +22,12 @@ jobs:
           npm install --no-save --ignore-scripts pdfjs-dist@4.10.38
           mkdir -p site/vendor
           cp index.html manifest.webmanifest service-worker.js site/
-          cp node_modules/pdfjs-dist/build/pdf.mjs node_modules/pdfjs-dist/build/pdf.worker.mjs site/vendor/
+          cp node_modules/pdfjs-dist/legacy/build/pdf.mjs site/vendor/pdf.js
+          cp node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs site/vendor/pdf.worker.js
+          cp site/vendor/pdf.js site/vendor/pdf.mjs
+          cp site/vendor/pdf.worker.js site/vendor/pdf.worker.mjs
+          test -s site/vendor/pdf.js
+          test -s site/vendor/pdf.worker.js
           cp node_modules/pdfjs-dist/LICENSE site/vendor/
           touch site/.nojekyll
       - uses: actions/configure-pages@v5
